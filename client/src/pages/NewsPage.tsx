@@ -4,29 +4,35 @@ import { ArrowRight, Calendar, MapPin } from 'lucide-react';
 import { PageLayout } from '../components/layout/PageLayout';
 import { PageHero } from '../components/layout/PageHero';
 import { SEOHead } from '../components/ui/SEOHead';
-import { LoadingState, ErrorState } from '../components/ui/LoadingState';
+import { LoadingState } from '../components/ui/LoadingState';
 import { api } from '../services/api';
+import { DEFAULT_EVENTS } from '../data/defaultSchoolUpdates';
 import type { EventItem } from '../types';
 
 const CATEGORIES = ['all', 'announcement', 'academic', 'cultural', 'sports', 'celebration'] as const;
 
+function filterFallbackEvents(cat: string): EventItem[] {
+  return cat === 'all' ? DEFAULT_EVENTS : DEFAULT_EVENTS.filter((e) => e.category === cat);
+}
+
 export default function NewsPage() {
   const [category, setCategory] = useState<string>('all');
-  const [events, setEvents] = useState<EventItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [events, setEvents] = useState<EventItem[]>(() => filterFallbackEvents('all'));
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setError('');
+    const fallback = filterFallbackEvents(category);
+    setEvents(fallback);
     api
       .getEvents(category)
       .then((res) => {
-        if (active) setEvents(res.items || []);
+        if (active && Array.isArray(res.items)) {
+          setEvents(res.items.length > 0 || category !== 'all' ? res.items : fallback);
+        }
       })
       .catch(() => {
-        if (active) setError('Unable to load school news and events right now.');
+        if (active) setEvents(fallback);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -72,10 +78,8 @@ export default function NewsPage() {
             ))}
           </div>
 
-          {loading ? (
+          {loading && events.length === 0 ? (
             <LoadingState label="Loading school news & events…" />
-          ) : error ? (
-            <ErrorState message={error} onRetry={() => setCategory('all')} />
           ) : events.length === 0 ? (
             <div className="border border-[#E5E1D8] bg-[#F7F5EF] p-12 text-center">
               <p className="font-editorial text-2xl text-[#14243A]">

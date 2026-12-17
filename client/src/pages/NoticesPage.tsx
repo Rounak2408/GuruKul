@@ -4,30 +4,45 @@ import { PageLayout } from '../components/layout/PageLayout';
 import { PageHero } from '../components/layout/PageHero';
 import { SEOHead } from '../components/ui/SEOHead';
 import { HeritageImage } from '../components/ui/HeritageImage';
-import { LoadingState, ErrorState } from '../components/ui/LoadingState';
+import { LoadingState } from '../components/ui/LoadingState';
 import { api } from '../services/api';
+import { DEFAULT_NOTICES } from '../data/defaultSchoolUpdates';
 import type { NoticeItem } from '../types';
 
 const NOTICE_CATEGORIES = ['all', 'admissions', 'examinations', 'academic', 'holiday', 'general'] as const;
 
+function filterFallbackNotices(cat: string, query: string): NoticeItem[] {
+  const q = query.trim().toLowerCase();
+  return DEFAULT_NOTICES.filter((n) => {
+    const catMatch = cat === 'all' || n.category === cat;
+    const textMatch =
+      !q ||
+      n.title.toLowerCase().includes(q) ||
+      n.summary.toLowerCase().includes(q) ||
+      n.content.toLowerCase().includes(q);
+    return catMatch && textMatch;
+  });
+}
+
 export default function NoticesPage() {
   const [category, setCategory] = useState('all');
   const [search, setSearch] = useState('');
-  const [notices, setNotices] = useState<NoticeItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [notices, setNotices] = useState<NoticeItem[]>(() => filterFallbackNotices('all', ''));
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setError('');
+    const fallback = filterFallbackNotices(category, search);
+    setNotices(fallback);
     api
       .getNotices({ category, search: search.trim() || undefined })
       .then((res) => {
-        if (active) setNotices(res.items || []);
+        if (active && Array.isArray(res.items)) {
+          setNotices(res.items.length > 0 || category !== 'all' || search.trim() ? res.items : fallback);
+        }
       })
       .catch(() => {
-        if (active) setError('Unable to retrieve official circulars right now.');
+        if (active) setNotices(fallback);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -91,10 +106,8 @@ export default function NoticesPage() {
               </div>
             </div>
 
-            {loading ? (
+            {loading && notices.length === 0 ? (
               <LoadingState label="Loading official notices…" />
-            ) : error ? (
-              <ErrorState message={error} onRetry={() => setCategory('all')} />
             ) : notices.length === 0 ? (
               <div className="border border-[#E5E1D8] bg-[#F7F5EF] p-12 text-center">
                 <p className="font-editorial text-2xl text-[#14243A]">No Matching Notices Found</p>

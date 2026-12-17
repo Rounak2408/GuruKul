@@ -7,26 +7,40 @@ import { SEOHead } from '../components/ui/SEOHead';
 import { LoadingState, ErrorState } from '../components/ui/LoadingState';
 import { Button } from '../components/ui/Button';
 import { api } from '../services/api';
+import { DEFAULT_EVENTS } from '../data/defaultSchoolUpdates';
 import type { EventItem } from '../types';
 
 export default function NewsDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const [event, setEvent] = useState<EventItem | null>(null);
-  const [loading, setLoading] = useState(true);
+  const fallbackEvent = slug ? DEFAULT_EVENTS.find((e) => e.slug === slug) ?? null : null;
+  const [event, setEvent] = useState<EventItem | null>(fallbackEvent);
+  const [loading, setLoading] = useState(!fallbackEvent);
   const [error, setError] = useState('');
 
   useEffect(() => {
     if (!slug) return;
     let active = true;
-    setLoading(true);
-    setError('');
+    const localMatch = DEFAULT_EVENTS.find((e) => e.slug === slug) ?? null;
+    if (localMatch) {
+      setEvent(localMatch);
+      setLoading(false);
+      setError('');
+    } else {
+      setLoading(true);
+      setError('');
+    }
     api
       .getEventBySlug(slug)
       .then((res) => {
-        if (active) setEvent(res.event);
+        if (active && res?.event) {
+          setEvent(res.event);
+          setError('');
+        }
       })
       .catch(() => {
-        if (active) setError('The requested news article or event could not be found.');
+        if (active && !localMatch) {
+          setError('The requested news article or event could not be found.');
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
