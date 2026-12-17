@@ -20,9 +20,11 @@ interface SEOHeadProps {
 
 const SITE_URL =
   (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ||
-  'https://gurukulcentralschoolghosi.in';
+  (typeof window !== 'undefined' && window.location.origin.startsWith('http')
+    ? window.location.origin
+    : 'https://gurukulcentralschoolghosi.in');
 
-const DEFAULT_OG_IMAGE = '/images/gurukul/campus-building-students-hero.webp';
+const DEFAULT_OG_IMAGE = '/og-logo.png';
 const DEFAULT_KEYWORDS =
   'Gurukul Central School Ghosi, Gurukul Central School Jehanabad, School in Ghosi Bihar, English Medium School Jehanabad, Best School in Ghosi 804406, SH71 Ghosi Dhampur Road School, Swachh Vidyalaya Puraskar Jehanabad';
 
@@ -79,9 +81,12 @@ export function SEOHead({
     upsertMeta('property', 'og:site_name', `${SCHOOL_IDENTITY.officialName}, Ghosi`);
     upsertMeta('property', 'og:locale', 'en_IN');
     upsertMeta('property', 'og:image', resolvedOgImage);
-    upsertMeta('property', 'og:image:alt', `${SCHOOL_IDENTITY.officialName}, Ghosi, Jehanabad campus`);
-    upsertMeta('property', 'og:image:width', '1360');
-    upsertMeta('property', 'og:image:height', '1020');
+    upsertMeta('property', 'og:image:secure_url', resolvedOgImage);
+    upsertMeta('property', 'og:image:type', resolvedOgImage.endsWith('.png') ? 'image/png' : 'image/webp');
+    upsertMeta('property', 'og:image:alt', `${SCHOOL_IDENTITY.officialName}, Ghosi, Jehanabad — Official Emblem`);
+    upsertMeta('property', 'og:image:width', '1200');
+    upsertMeta('property', 'og:image:height', '630');
+    upsertMeta('property', 'og:logo', `${SITE_URL}/logo-512.png`);
 
     // Twitter / X Card
     upsertMeta('name', 'twitter:card', 'summary_large_image');
@@ -112,6 +117,7 @@ export function SEOHead({
         description:
           'Co-educational English-medium school established on 4 September 2009 along SH71, Ghoshi / Khopura, Ghosi Dhampur Road, Jehanabad, Bihar 804406. Recipient of the Ministry of Education Swachh Vidyalaya Puraskar 2021-22 (5-Star, 92%).',
         url: SITE_URL,
+        logo: `${SITE_URL}/logo-512.png`,
         image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
         foundingDate: '2009-09-04',
         identifier: {

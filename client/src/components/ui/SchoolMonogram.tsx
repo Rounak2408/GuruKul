@@ -159,12 +159,12 @@ export function SchoolMonogram({ size = 'md' }: SchoolMonogramProps) {
       />
       <text
         x="60"
-        y="98.2"
+        y="97.5"
         textAnchor="middle"
         fontFamily="Georgia, 'Cormorant Garamond', serif"
-        fontSize="10.5"
+        fontSize="8.4"
         fontWeight="700"
-        letterSpacing="1.6"
+        letterSpacing="1.15"
         fill="#F7F5EF"
       >
         GURUKUL

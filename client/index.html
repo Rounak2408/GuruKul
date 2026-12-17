@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0B1B2E" />
+    <meta name="msapplication-TileColor" content="#0B1B2E" />
+    <meta name="msapplication-TileImage" content="/android-chrome-192x192.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Gurukul Ghosi" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="format-detection" content="telephone=yes" />
 
@@ -20,8 +23,18 @@
     <meta name="geo.region" content="IN-BR" />
     <meta name="geo.placename" content="Ghosi, Jehanabad, Bihar" />
 
-    <!-- Default Open Graph & WhatsApp Share Preview -->
+    <!-- Favicons & App Icons (Vercel, Browser Tabs, iOS, Android, Google Search) -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / WhatsApp / Facebook / LinkedIn / Telegram Share Card -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE_ORIGIN%/" />
     <meta property="og:site_name" content="Gurukul Central School, Ghosi" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="Gurukul Central School | Ghosi, Jehanabad, Bihar" />
@@ -29,11 +42,44 @@
       property="og:description"
       content="A New Star Of Milestone Education Horizon. Co-educational English-medium school in Ghosi, Jehanabad, Bihar (Est. 4 Sept 2009 · 5-Star Swachh Vidyalaya Puraskar)."
     />
-    <meta property="og:image" content="/images/gurukul/campus-building-students-hero.webp" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="/images/gurukul/campus-building-students-hero.webp" />
+    <meta property="og:image" content="%SITE_ORIGIN%/og-logo.png" />
+    <meta property="og:image:secure_url" content="%SITE_ORIGIN%/og-logo.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gurukul Central School Crest & Official Portal — Ghosi, Jehanabad, Bihar" />
+    <meta property="og:logo" content="%SITE_ORIGIN%/logo-512.png" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Twitter / X Share Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gurukul Central School | Ghosi, Jehanabad, Bihar" />
+    <meta
+      name="twitter:description"
+      content="A New Star Of Milestone Education Horizon. Co-educational English-medium school in Ghosi, Jehanabad, Bihar (Est. 4 Sept 2009)."
+    />
+    <meta name="twitter:image" content="%SITE_ORIGIN%/og-logo.png" />
+    <meta name="twitter:image:alt" content="Gurukul Central School Crest — Ghosi, Jehanabad, Bihar" />
+
+    <!-- Static Organization Logo Schema for Search Engine Crawlers -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "School",
+        "name": "Gurukul Central School",
+        "url": "%SITE_ORIGIN%/",
+        "logo": "%SITE_ORIGIN%/logo-512.png",
+        "image": "%SITE_ORIGIN%/og-logo.png",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "SH71, Ghoshi / Khopura, Ghosi Dhampur Road",
+          "addressLocality": "Ghosi, Jehanabad",
+          "addressRegion": "Bihar",
+          "postalCode": "804406",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
+
     <link
       rel="preload"
       as="image"
