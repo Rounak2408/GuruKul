@@ -1,0 +1,63 @@
+/* ==========================================================================
+   GURUKUL CENTRAL SCHOOL — BRAND DESIGN TOKENS
+   Editorial Heritage Institutional Design System
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --color-navy: #14243A;
+  --color-navy-deep: #0D1827;
+  --color-navy-soft: #1E3452;
+  --color-ivory: #F7F5EF;
+  --color-ivory-warm: #EFECE2;
+  --color-parchment: #E3DCCB;
+  --color-gold: #B89A60;
+  --color-gold-dark: #8F733D;
+  --color-gold-light: #D9C69F;
+  --color-charcoal: #252B32;
+  --color-slate: #5C646E;
+  --color-muted: #737B84;
+  --color-white: #FFFFFF;
+  --color-border: #E5E1D8;
+  --color-border-dark: rgba(184, 154, 96, 0.28);
+
+  /* Semantic */
+  --color-success: #245C43;
+  --color-warning: #8C621F;
+  --color-danger: #9B2C2C;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Type Scale */
+  --text-display: clamp(2.5rem, 5vw, 4.5rem);
+  --text-h1: clamp(2.15rem, 4vw, 3.5rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.65rem);
+  --text-h3: clamp(1.3rem, 2vw, 1.65rem);
+  --text-lead: clamp(1.05rem, 1.3vw, 1.2rem);
+  --text-body: 0.985rem;
+  --text-caption: 0.78rem;
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --container-editorial: 920px;
+  --section-py: clamp(2.75rem, 4.2vw, 4.25rem);
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+
+  /* Radii — restrained architectural geometry */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* Elevation — subtle editorial depth */
+  --shadow-subtle: 0 1px 2px rgba(20, 36, 58, 0.05);
+  --shadow-card: 0 10px 30px -12px rgba(20, 36, 58, 0.08);
+  --shadow-elevated: 0 24px 48px -20px rgba(13, 24, 39, 0.18);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 650ms;
+}

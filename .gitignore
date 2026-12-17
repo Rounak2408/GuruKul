@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.production
+server/.env
+client/.env
+server/data/local-db.json
+server/uploads/
+*.log
+.DS_Store
+Thumbs.db

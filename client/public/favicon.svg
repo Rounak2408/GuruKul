@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Gurukul Central School Crest">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4C472"/>
+      <stop offset="50%" stop-color="#C1963A"/>
+      <stop offset="100%" stop-color="#946F23"/>
+    </linearGradient>
+    <linearGradient id="n" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#173050"/>
+      <stop offset="100%" stop-color="#0A182B"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 8 C69 15 80 18 91 19 L91 60 C91 81 77 95 60 106 C43 95 29 81 29 60 L29 19 C40 18 51 15 60 8 Z" fill="url(#n)" stroke="url(#g)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M60 22 C64.5 28 66.5 33 64.5 37.5 C63.2 40 61.8 41 60 41.5 C58.2 41 56.8 40 55.5 37.5 C53.5 33 55.5 28 60 22 Z" fill="#F2BE4B"/>
+  <path d="M53 43 H67 L63.5 50 H56.5 Z" fill="url(#g)"/>
+  <path d="M60 56 C53 52 44 51.5 38 54.5 L38 79 C44.5 76.5 53 77.5 60 82 C67 77.5 75.5 76.5 82 79 L82 54.5 C76 51.5 67 52 60 56 Z" fill="#FAF8F2" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="60" y1="56" x2="60" y2="82" stroke="url(#g)" stroke-width="2"/>
+</svg>
